@@ -1,0 +1,18 @@
+{
+  "name": "careertrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CareerTrack - MERN job & internship application tracker",
+  "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"pnpm --filter careertrack-backend dev\" \"pnpm --filter careertrack-frontend dev\"",
+    "dev:backend": "pnpm --filter careertrack-backend dev",
+    "dev:frontend": "pnpm --filter careertrack-frontend dev",
+    "test": "pnpm --filter careertrack-backend test",
+    "build": "pnpm --filter careertrack-frontend build",
+    "start": "pnpm --filter careertrack-backend start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
