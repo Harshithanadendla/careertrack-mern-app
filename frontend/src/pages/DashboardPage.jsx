@@ -37,8 +37,8 @@ export default function DashboardPage() {
     </Link>
   );
 
-  if (isLoading) return <Spinner label="Loading dashboard" className="py-20" />;
   if (error) return <p role="alert" className="text-sm text-destructive">{getErrorMessage(error)}</p>;
+  if (isLoading || !stats) return <Spinner label="Loading dashboard" className="py-20" />;
 
   const { total, byStatus, responseRate, upcomingInterviews, timeline, recent } = stats;
 

@@ -39,11 +39,7 @@ export function useRevalidateApplications() {
   const { mutate } = useSWRConfig();
   return useCallback(
     () =>
-      mutate(
-        (key) => typeof key === 'string' && (key.startsWith('/applications') || key.startsWith('/dashboard')),
-        undefined,
-        { revalidate: true }
-      ),
+      mutate((key) => typeof key === 'string' && (key.startsWith('/applications') || key.startsWith('/dashboard'))),
     [mutate]
   );
 }
